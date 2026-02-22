@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Casa Command — Family HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg: #0D0D1A;
+    --bg2: #1A1A2E;
+    --gold: #D4A017;
+    --gold-light: #FFE082;
+    --crimson: #C41E3A;
+    --cream: #FFFEF7;
+    --text-muted: #8A7A5A;
+    --border: rgba(255,255,255,0.08);
+    --card-bg: rgba(255,255,255,0.04);
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #0A0A14;
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+.sidebar-brand {
+    text-align: center;
+    padding: 8px 16px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+.sidebar-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.sidebar-brand p {
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+.gl-badge {
+    text-align: center;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+}
+.gl-badge .age { color: var(--gold); font-weight: 700; font-size: 0.85rem; }
+.gl-badge .day { color: var(--text-muted); font-size: 0.7rem; }
+
+.nav-group {
+    padding: 0 12px;
+    margin-bottom: 8px;
+}
+.nav-group-label {
+    color: var(--gold);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 8px 8px 4px;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #999;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+.nav-item:hover {
+    background: rgba(212,160,23,0.08);
+    color: var(--gold-light);
+}
+.nav-item.active {
+    background: rgba(212,160,23,0.12);
+    border-color: rgba(212,160,23,0.3);
+    color: var(--gold);
+    font-weight: 700;
+}
+.nav-item .icon { font-size: 1rem; width: 20px; text-align: center; }
+
+.sidebar-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    text-align: center;
+}
+.sidebar-footer p { color: #444; font-size: 0.6rem; }
+
+/* Main */
+.main {
+    flex: 1;
+    margin-left: 240px;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* Page header */
+.page-header {
+    background: linear-gradient(135deg, #1A0A0E 0%, #2D1117 50%, var(--bg2) 100%);
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+}
+.page-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: white;
+}
+.page-header p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* Cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card:hover {
+    border-color: rgba(212,160,23,0.3);
+    background: rgba(212,160,23,0.06);
+    transform: translateY(-2px);
+}
+.card .card-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+}
+.card p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; }
+.card .card-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    font-weight: 700;
+}
+.card .card-stat-label {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Chat area */
+.chat-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+.chat-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+.chat-header .emoji { font-size: 2.5rem; }
+.chat-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    margin: 4px 0;
+}
+.chat-header p { color: var(--text-muted); font-size: 0.85rem; }
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+.quick-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: #CCC;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+}
+.quick-btn:hover {
+    background: rgba(212,160,23,0.12);
+    border-color: rgba(212,160,23,0.4);
+    color: var(--gold-light);
+}
+
+.transcript {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+.transcript p { margin-bottom: 8px; font-size: 0.85rem; line-height: 1.5; }
+.transcript .user { color: #4A9EFF; }
+.transcript .assistant { color: var(--gold); }
+.transcript::-webkit-scrollbar { width: 4px; }
+.transcript::-webkit-scrollbar-thumb { background: rgba(212,160,23,0.3); border-radius: 2px; }
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+.input-row input {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+}
+.input-row input::placeholder { color: #555; }
+.input-row input:focus { border-color: rgba(212,160,23,0.5); }
+.input-row button {
+    padding: 12px 20px;
+    border-radius: 24px;
+    border: none;
+    background: var(--gold);
+    color: var(--bg);
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+.input-row button:hover { background: var(--gold-light); }
+
+/* Page sections */
+.section { display: none; }
+.section.active { display: block; }
+
+/* Hamburger for mobile */
+.hamburger {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .hamburger { display: block; }
+    .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <h1>Casa Command</h1>
+        <p>La Familia</p>
+    </div>
+    <div class="gl-badge">
+        <div class="age" id="gl-age"></div>
+        <div class="day" id="gl-day"></div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-label">Dashboard</div>
+        <div class="nav-item active" onclick="showPage('dashboard')">
+            <span class="icon">&#x1F3E0;</span> Home
+        </div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-label">Family HQ</div>
+        <div class="nav-item" onclick="showPage('shopping')"><span class="icon">&#x1F6D2;</span> Shopping</div>
+        <div class="nav-item" onclick="showPage('food')"><span class="icon">&#x1F355;</span> Food Orders</div>
+        <div class="nav-item" onclick="showPage('grocery')"><span class="icon">&#x1F34E;</span> Grocery</div>
+        <div class="nav-item" onclick="showPage('tasks')"><span class="icon">&#x2705;</span> Tasks</div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-label">Health</div>
+        <div class="nav-item" onclick="showPage('health')"><span class="icon">&#x1F489;</span> Health Protocol</div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-label">GL's World</div>
+        <div class="nav-item" onclick="showPage('story_buddy')"><span class="icon">&#x1F4DA;</span> Story Buddy</div>
+        <div class="nav-item" onclick="showPage('gl_companion')"><span class="icon">&#x1F476;</span> GL Companion</div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-label">AI Tools</div>
+        <div class="nav-item" onclick="showPage('music_finder')"><span class="icon">&#x1F3B5;</span> Music Finder</div>
+        <div class="nav-item" onclick="showPage('trend_tracker')"><span class="icon">&#x1F4C8;</span> Trend Tracker</div>
+        <div class="nav-item" onclick="showPage('casa_classic')"><span class="icon">&#x1F3E0;</span> Casa Classic</div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-label">Business</div>
+        <div class="nav-item" onclick="showPage('companion_biz')"><span class="icon">&#x1F9F8;</span> Casa Companion</div>
+    </div>
+
+    <div class="sidebar-footer">
+        <p>Casa Command v2.0</p>
+        <p>Built by Sinton.ia</p>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="section active" id="page-dashboard">
+        <div class="page-header">
+            <h2>Casa Command</h2>
+            <p>La Familia. Peter & Gladys & Gian Lucca.</p>
+        </div>
+        <div class="card-grid">
+            <div class="card" onclick="showPage('gl_companion')">
+                <div class="card-stat" id="dash-gl-age">--</div>
+                <div class="card-stat-label">Gian Lucca's Age</div>
+                <p style="margin-top:8px;">Day <span id="dash-gl-day">--</span> of 1,000</p>
+            </div>
+            <div class="card" onclick="showPage('music_finder')">
+                <div class="card-icon">&#x1F3B5;</div>
+                <h3>Music Finder</h3>
+                <p>DJ assistant. Track discovery. Set building.</p>
+            </div>
+            <div class="card" onclick="showPage('trend_tracker')">
+                <div class="card-icon">&#x1F4C8;</div>
+                <h3>Trend Tracker</h3>
+                <p>Stocks, crypto, betting patterns.</p>
+            </div>
+            <div class="card" onclick="showPage('casa_classic')">
+                <div class="card-icon">&#x1F6D2;</div>
+                <h3>Casa Classic</h3>
+                <p>Shopping, ordering, household logistics.</p>
+            </div>
+            <div class="card" onclick="showPage('story_buddy')">
+                <div class="card-icon">&#x1F4DA;</div>
+                <h3>Story Buddy</h3>
+                <p>Interactive stories for Liam & Logan.</p>
+            </div>
+            <div class="card" onclick="showPage('health')">
+                <div class="card-icon">&#x1F489;</div>
+                <h3>Health Protocol</h3>
+                <p>Injection tracker. Weekly check-ins.</p>
+            </div>
+            <div class="card" onclick="showPage('companion_biz')">
+                <div class="card-icon">&#x1F9F8;</div>
+                <h3>Casa Companion</h3>
+                <p>Business dashboard. Kickstarter. Manufacturing.</p>
+            </div>
+            <div class="card" onclick="showPage('shopping')">
+                <div class="card-icon">&#x1F50D;</div>
+                <h3>Shopping Search</h3>
+                <p>Amazon, Target, Walmart, Costco.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI CHAT PAGES (template-driven) -->
+    <div class="section" id="page-music_finder">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="emoji">&#x1F3B5;</div>
+                <h2>Simple Balance Music Finder</h2>
+                <p>DJ assistant. Track discovery. Set building. The sound.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('music_finder','Find me 5 deep house tracks around 122 BPM, controlled chaos vibe')">&#x1F3A7; Deep House</button>
+                <button class="quick-btn" onclick="quickChat('music_finder','Late night melodic techno set. 3 AM energy. 5 tracks.')">&#x1F319; Late Night</button>
+                <button class="quick-btn" onclick="quickChat('music_finder','Best new melodic house/techno releases this month')">&#x1F525; New Drops</button>
+                <button class="quick-btn" onclick="quickChat('music_finder','Build a 1-hour set: start deep, peak melodic techno, bring back down')">&#x1F3BC; Set Builder</button>
+            </div>
+            <div class="transcript" id="transcript-music_finder"></div>
+            <div class="input-row">
+                <input id="input-music_finder" type="text" placeholder="What are we looking for?" onkeydown="if(event.key==='Enter')sendChat('music_finder')">
+                <button onclick="sendChat('music_finder')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="page-trend_tracker">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="emoji">&#x1F4C8;</div>
+                <h2>Trend Tracker</h2>
+                <p>Pattern recognition. Confidence scoring. Stocks, crypto, betting.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('trend_tracker','Quick market scan. Any high-confidence setups in stocks or crypto?')">&#x1F4CA; Market Scan</button>
+                <button class="quick-btn" onclick="quickChat('trend_tracker','Interesting sports lines today? NFL/NBA sharp money.')">&#x1F3C8; Sports Lines</button>
+                <button class="quick-btn" onclick="quickChat('trend_tracker','What is moving in crypto? Patterns on BTC or ETH?')">&#x1FA99; Crypto</button>
+            </div>
+            <div class="transcript" id="transcript-trend_tracker"></div>
+            <div class="input-row">
+                <input id="input-trend_tracker" type="text" placeholder="What are we tracking?" onkeydown="if(event.key==='Enter')sendChat('trend_tracker')">
+                <button onclick="sendChat('trend_tracker')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="page-casa_classic">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="emoji">&#x1F3E0;</div>
+                <h2>Casa Classic</h2>
+                <p>Household command center. Shopping. Ordering. Logistics.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('casa_classic','What needs reordering for Gian Lucca? Baby supplies check.')">&#x1F476; Baby Supplies</button>
+                <button class="quick-btn" onclick="quickChat('casa_classic','Good dinner options tonight? DoorDash near me.')">&#x1F355; Order Food</button>
+                <button class="quick-btn" onclick="quickChat('casa_classic','I need to buy something. Help me find the best price.')">&#x1F4B0; Price Check</button>
+            </div>
+            <div class="transcript" id="transcript-casa_classic"></div>
+            <div class="input-row">
+                <input id="input-casa_classic" type="text" placeholder="What do we need?" onkeydown="if(event.key==='Enter')sendChat('casa_classic')">
+                <button onclick="sendChat('casa_classic')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="page-story_buddy">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="emoji">&#x1F4DA;</div>
+                <h2>Story Buddy</h2>
+                <p>Interactive stories for Liam & Logan.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('story_buddy','Tell a story for Liam (age 4). He loves Lightning McQueen and Cars!')">&#x1F3CE; Liam</button>
+                <button class="quick-btn" onclick="quickChat('story_buddy','Tell a story for Logan (age 3). He loves Spider-Man and Miles Morales!')">&#x1F577; Logan</button>
+                <button class="quick-btn" onclick="quickChat('story_buddy','Tell a story for both boys together. Make them both heroes!')">&#x1F91D; Both Boys</button>
+            </div>
+            <div class="transcript" id="transcript-story_buddy"></div>
+            <div class="input-row">
+                <input id="input-story_buddy" type="text" placeholder="What happens next?" onkeydown="if(event.key==='Enter')sendChat('story_buddy')">
+                <button onclick="sendChat('story_buddy')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="page-gl_companion">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="emoji">&#x1F476;</div>
+                <h2>GL's Companion</h2>
+                <p>Activities, milestones, languages for Gian Lucca.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('gl_companion','What activities are good for GL at his current age?')">&#x1F3AE; Activities</button>
+                <button class="quick-btn" onclick="quickChat('gl_companion','What milestones should we watch for at this age?')">&#x1F4CB; Milestones</button>
+                <button class="quick-btn" onclick="quickChat('gl_companion','Teach me some Italian words to use with GL today')">&#x1F1EE;&#x1F1F9; Italian</button>
+                <button class="quick-btn" onclick="quickChat('gl_companion','What baby sign language signs should we practice?')">&#x1F44B; Signs</button>
+            </div>
+            <div class="transcript" id="transcript-gl_companion"></div>
+            <div class="input-row">
+                <input id="input-gl_companion" type="text" placeholder="Ask about GL..." onkeydown="if(event.key==='Enter')sendChat('gl_companion')">
+                <button onclick="sendChat('gl_companion')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="page-health">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="emoji">&#x1F489;</div>
+                <h2>Health Protocol</h2>
+                <p>Injection tracking. Weekly check-ins. Nutrition.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('health','What is my injection schedule this week? What site is next?')">&#x1F4C5; Schedule</button>
+                <button class="quick-btn" onclick="quickChat('health','Run a weekly check-in: ask me about weight, energy, sleep, mood')">&#x2705; Check-In</button>
+                <button class="quick-btn" onclick="quickChat('health','Review my protocol. What am I taking and why?')">&#x1F4CB; Protocol</button>
+            </div>
+            <div class="transcript" id="transcript-health"></div>
+            <div class="input-row">
+                <input id="input-health" type="text" placeholder="Ask about health..." onkeydown="if(event.key==='Enter')sendChat('health')">
+                <button onclick="sendChat('health')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOPPING PAGE -->
+    <div class="section" id="page-shopping">
+        <div class="page-header">
+            <h2>&#x1F50D; Shopping Search</h2>
+            <p>Search across all platforms at once.</p>
+        </div>
+        <div style="max-width:600px;margin:0 auto;">
+            <div class="input-row" style="margin-bottom:16px;">
+                <input id="shop-search" type="text" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')shopSearch()">
+                <button onclick="shopSearch()">Search</button>
+            </div>
+            <div id="shop-results" class="card-grid"></div>
+        </div>
+    </div>
+
+    <!-- FOOD ORDERS PAGE -->
+    <div class="section" id="page-food">
+        <div class="page-header">
+            <h2>&#x1F355; Food Orders</h2>
+            <p>Order from your favorite spots.</p>
+        </div>
+        <div style="max-width:600px;margin:0 auto;">
+            <div class="input-row" style="margin-bottom:16px;">
+                <input id="food-search" type="text" placeholder="What do you want to eat?" onkeydown="if(event.key==='Enter')foodSearch()">
+                <button onclick="foodSearch()">Search</button>
+            </div>
+            <div id="food-results" class="card-grid"></div>
+        </div>
+    </div>
+
+    <!-- GROCERY PAGE -->
+    <div class="section" id="page-grocery">
+        <div class="page-header">
+            <h2>&#x1F34E; Grocery List</h2>
+            <p>Smart grocery management.</p>
+        </div>
+        <div class="chat-container">
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('casa_classic','Show me the current grocery list organized by category')">&#x1F4CB; View List</button>
+                <button class="quick-btn" onclick="quickChat('casa_classic','What groceries do we need to reorder based on our usual schedule?')">&#x1F504; Reorder Check</button>
+            </div>
+            <div class="transcript" id="transcript-grocery"></div>
+            <div class="input-row">
+                <input id="input-grocery" type="text" placeholder="Add items or ask about groceries..." onkeydown="if(event.key==='Enter')sendChatAs('grocery','casa_classic')">
+                <button onclick="sendChatAs('grocery','casa_classic')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASKS PAGE -->
+    <div class="section" id="page-tasks">
+        <div class="page-header">
+            <h2>&#x2705; Tasks</h2>
+            <p>Family task management.</p>
+        </div>
+        <div class="chat-container">
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickChat('general','Show me all open tasks for Peter and Gladys')">&#x1F4CB; All Tasks</button>
+                <button class="quick-btn" onclick="quickChat('general','What is the highest priority thing I should do right now?')">&#x1F525; Priority</button>
+            </div>
+            <div class="transcript" id="transcript-tasks"></div>
+            <div class="input-row">
+                <input id="input-tasks" type="text" placeholder="Manage tasks..." onkeydown="if(event.key==='Enter')sendChatAs('tasks','general')">
+                <button onclick="sendChatAs('tasks','general')">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPANION BUSINESS PAGE -->
+    <div class="section" id="page-companion_biz">
+        <div class="page-header">
+            <h2>&#x1F9F8; Casa Companion Business</h2>
+            <p>Kickstarter. Manufacturing. Revenue.</p>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-stat">5</div>
+                <div class="card-stat-label">Companion Animals</div>
+                <p style="margin-top:4px;">Corvo, Gufo, Orsetto, Volpe, Coniglio</p>
+            </div>
+            <div class="card">
+                <div class="card-stat">$79-$159</div>
+                <div class="card-stat-label">Price Range</div>
+                <p style="margin-top:4px;">Basic / Premium / Gift Edition</p>
+            </div>
+            <div class="card">
+                <div class="card-stat">Kinwin</div>
+                <div class="card-stat-label">Manufacturer</div>
+                <p style="margin-top:4px;">17 years, AI plush specialists, MOQ 500</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#x1F680;</div>
+                <h3>Kickstarter Status</h3>
+                <p>Pre-launch. Landing page live. Email capture active.</p>
+            </div>
+        </div>
+        <div style="margin-top:16px;">
+            <a href="https://casa-companion.onrender.com" target="_blank" class="quick-btn" style="display:inline-block;padding:12px 24px;background:var(--crimson);color:white;text-decoration:none;border-radius:24px;font-weight:700;">&#x1F680; Try Interactive Demo</a>
+            <a href="https://simplebalance89-ai.github.io/casa-companion-site/" target="_blank" class="quick-btn" style="display:inline-block;padding:12px 24px;margin-left:8px;text-decoration:none;">&#x1F310; Landing Page</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// GL Age calculation
+const GL_BORN = new Date(2025, 6, 27);
+function updateGLAge() {
+    const now = new Date();
+    const days = Math.floor((now - GL_BORN) / 86400000);
+    const months = (days / 30.44).toFixed(1);
+    const day1000 = days + 270;
+    document.getElementById('gl-age').textContent = months + ' months';
+    document.getElementById('gl-day').textContent = 'Day ' + day1000 + ' of 1,000';
+    document.getElementById('dash-gl-age').textContent = months + ' mo';
+    document.getElementById('dash-gl-day').textContent = day1000;
+}
+updateGLAge();
+
+// Chat histories
+const histories = {};
+
+// Navigation
+let currentPage = 'dashboard';
+function showPage(page) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const el = document.getElementById('page-' + page);
+    if (el) el.classList.add('active');
+    // highlight nav
+    document.querySelectorAll('.nav-item').forEach(n => {
+        if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + page + "'")) n.classList.add('active');
+    });
+    currentPage = page;
+    // close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Chat
+async function sendChat(agent) {
+    const input = document.getElementById('input-' + agent);
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    doChat(agent, agent, text);
+}
+
+function sendChatAs(transcriptKey, agent) {
+    const input = document.getElementById('input-' + transcriptKey);
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    doChat(transcriptKey, agent, text);
+}
+
+function quickChat(agent, text) {
+    showPage(agent);
+    doChat(agent, agent, text);
+}
+
+async function doChat(transcriptKey, agent, text) {
+    if (!histories[transcriptKey]) histories[transcriptKey] = [];
+
+    const transcript = document.getElementById('transcript-' + transcriptKey);
+    // Add user message
+    const userP = document.createElement('p');
+    userP.className = 'user';
+    userP.textContent = '> ' + text;
+    transcript.appendChild(userP);
+    transcript.scrollTop = transcript.scrollHeight;
+
+    histories[transcriptKey].push({role: 'user', content: text});
+
+    // Thinking indicator
+    const thinkP = document.createElement('p');
+    thinkP.className = 'assistant';
+    thinkP.textContent = 'Thinking...';
+    thinkP.id = 'thinking-' + transcriptKey;
+    transcript.appendChild(thinkP);
+    transcript.scrollTop = transcript.scrollHeight;
+
+    try {
+        const resp = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                message: text,
+                history: histories[transcriptKey].slice(0, -1),
+                agent: agent
+            })
+        });
+        const data = await resp.json();
+        const reply = data.response || 'Something went wrong. Try again.';
+
+        // Remove thinking
+        const thinkEl = document.getElementById('thinking-' + transcriptKey);
+        if (thinkEl) thinkEl.remove();
+
+        // Add reply
+        const replyP = document.createElement('p');
+        replyP.className = 'assistant';
+        replyP.innerHTML = reply.replace(/\n/g, '<br>');
+        transcript.appendChild(replyP);
+        transcript.scrollTop = transcript.scrollHeight;
+
+        histories[transcriptKey].push({role: 'assistant', content: reply});
+    } catch (err) {
+        const thinkEl = document.getElementById('thinking-' + transcriptKey);
+        if (thinkEl) thinkEl.textContent = 'Connection error. Try again.';
+    }
+}
+
+// Shopping search
+function shopSearch() {
+    const q = document.getElementById('shop-search').value.trim();
+    if (!q) return;
+    const e = encodeURIComponent(q);
+    document.getElementById('shop-results').innerHTML = `
+        <a class="card" href="https://www.amazon.com/s?k=${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F4E6;</div><h3>Amazon</h3><p>Search "${q}"</p>
+        </a>
+        <a class="card" href="https://www.target.com/s?searchTerm=${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F3AF;</div><h3>Target</h3><p>Search "${q}"</p>
+        </a>
+        <a class="card" href="https://www.walmart.com/search?q=${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F6D2;</div><h3>Walmart</h3><p>Search "${q}"</p>
+        </a>
+        <a class="card" href="https://www.costco.com/CatalogSearch?dept=All&keyword=${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F3EA;</div><h3>Costco</h3><p>Search "${q}"</p>
+        </a>
+    `;
+}
+
+// Food search
+function foodSearch() {
+    const q = document.getElementById('food-search').value.trim();
+    if (!q) return;
+    const e = encodeURIComponent(q);
+    document.getElementById('food-results').innerHTML = `
+        <a class="card" href="https://www.doordash.com/search/store/${e}/" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F6F5;</div><h3>DoorDash</h3><p>Search "${q}"</p>
+        </a>
+        <a class="card" href="https://www.ubereats.com/search?q=${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F697;</div><h3>Uber Eats</h3><p>Search "${q}"</p>
+        </a>
+        <a class="card" href="https://www.instacart.com/store/search/${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F6D2;</div><h3>Instacart</h3><p>Search "${q}"</p>
+        </a>
+        <a class="card" href="https://postmates.com/search?q=${e}" target="_blank" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">&#x1F4E8;</div><h3>Postmates</h3><p>Search "${q}"</p>
+        </a>
+    `;
+}
+</script>
+</body>
+</html>
